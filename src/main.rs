@@ -1,0 +1,19 @@
+mod day01;
+
+fn main() {
+    let day: u32 = std::env::args()
+        .nth(1)
+        .expect("usage: cargo run -- <day>")
+        .parse()
+        .expect("day must be a number");
+
+    let path = format!("inputs/day{day:02}.txt");
+    let input = std::fs::read_to_string(&path)
+        .unwrap_or_else(|e| panic!("could not read {path}: {e}"));
+    let input = input.trim();
+
+    match day {
+        1 => day01::solve(input),
+        _ => println!("Day {day} not solved yet"),
+    }
+}
