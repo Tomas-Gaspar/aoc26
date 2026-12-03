@@ -1,5 +1,6 @@
 mod day01;
 mod day02;
+mod day03;
 
 fn main() {
     let day: u32 = std::env::args()
@@ -16,6 +17,7 @@ fn main() {
     match day {
         1 => day01::solve(input),
         2 => day02::solve(input),
+        3 => day03::solve(input),
         _ => println!("Day {day} not solved yet"),
     }
 }
